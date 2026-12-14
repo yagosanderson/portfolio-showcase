@@ -1,35 +1,61 @@
 [![Yago Sanderson’s portfolio — UI/UX design, visual design and illustration](images/en-cover.webp)](https://yagosanderson.com/?lang=en)
 
-[**Visit the site**](https://yagosanderson.com/?lang=en) · [Projects](https://yagosanderson.com/projetos?lang=en) · [Português](README.md)
+[**Visit the portfolio**](https://yagosanderson.com/?lang=en) · [Figma frames](figma/README.en.md) · [Technical notes and tests](processo/README.en.md) · [Português](README.md)
 
-# A card-based portfolio
+# My portfolio, from Figma to the browser
 
-I wanted to bring interfaces, campaigns and illustrations together on one page while keeping each project’s visual identity. I arranged the work as a set of cards floating above a pixel horizon. Visitors can open whatever catches their eye or go straight to the gallery.
+In my first homepage design, only one piece was fully visible. The other images sat behind it in a stack. For a portfolio spanning interfaces, campaigns and illustrations, the carousel order was deciding which side of my work people saw first.
 
-On the homepage, hovering over a card or focusing it with the Tab key pauses the motion and reveals the project title. Scrolling brings my introduction and selected work into view.
+I replaced the stack with **six cards on a diagonal**. Visitors can pick an image straight away, scroll to the featured work or open the [full project grid](https://yagosanderson.com/projetos?lang=en).
+
+[![On the left, overlapping cards in the original Figma design. On the right, the live homepage with six cards in three columns.](images/en-evolution.webp)](figma/README.en.md)
+
+I designed the screens and components in **Figma** and built the site with help from **ChatGPT**. I used **GitHub** for version control and **Vercel** to preview changes and publish the site. This repository documents the design and implementation decisions.
+
+## Motion that gives you time to choose
+
+I wanted the cards to float, but aiming for a moving link is tricky. The group stops floating when the pointer enters it or a link receives keyboard focus. The selected card reveals its title.
+
+The browser handles scrolling. As you scroll down, **About me** slides over the opening scene and leads into **Featured projects**. Images alternate positions while names and categories follow the grid. At the bottom, a link opens the full collection.
 
 <a href="https://yagosanderson.com/?lang=en">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="images/en-home-static.webp">
-    <img src="images/en-home.webp" alt="The homepage shows a group of floating cards, then scrolls down to my introduction and featured work." width="100%">
+    <img src="images/en-home.webp" alt="Floating cards on the homepage, followed by my introduction and featured work." width="100%">
   </picture>
 </a>
 
-## The project gallery on desktop and mobile
+## What happens without a cursor?
 
-On the [Projects page](https://yagosanderson.com/projetos?lang=en), I arranged the cards in two columns so visitors can scan the collection. On desktop, each title and its categories appear on hover or keyboard focus. On mobile, the cards form a single column with captions below each image.
+I designed two card states in Figma. At rest, the artwork fills the card. On hover, a gradient darkens the lower part of the image so the title and categories stand out. On the site, pressing **Tab** reveals the same information.
 
-[![The project gallery in two columns on desktop and a single column with captions on mobile.](images/en-catalog.webp)](https://yagosanderson.com/projetos?lang=en)
+Hiding the caption on a phone would raise a question. Does the first tap show the title or open the project? I put the details **below the image** so one tap opens the work.
 
-## Behind the interface
+[![The same project gallery in two columns on desktop and one column with captions on mobile.](images/en-catalog.webp)](https://yagosanderson.com/projetos?lang=en)
 
-I designed the portfolio in **Figma**, pairing **Space Grotesk** for headings with **Plus Jakarta Sans** for longer passages. The same pixel shapes appear in the stars on the homepage, the navigation arrows and the smile that opens the contact form.
+Width determines the number of columns. Input capabilities also affect the captions. A **1280 px** screen without hover support keeps both columns and shows the captions by default. [Compare card states](figma/README.en.md#card-states) or [see the layout tests](processo/README.en.md#width-and-input).
 
-![Space Grotesk and Plus Jakarta Sans with the portfolio’s turquoise, yellow, light gray and charcoal palette.](images/en-identity.png)
+## How does the sky stay pixelated while the type stays sharp?
 
-The site remembers the selected language across pages and respects reduced motion preferences. Visitors can browse gallery images with the arrow keys and press Esc to return to their place in the project.
+I separated the scenery from the interface. **Canvas** draws the stars and perspective grid at one third of the available width and height. CSS scales up that layer with crisp pixel edges. Links, headings and cards remain HTML elements, so text stays selectable and links keep their keyboard focus.
 
-The site uses React, TypeScript, Vite and Tailwind CSS. GSAP handles the opening transitions, and Canvas draws the sky and perspective grid. The site runs on Vercel.
+![A 480 × 300 px background canvas inside a 1440 × 900 px viewport.](images/en-canvas.webp)
+
+**GSAP** sequences the cards as they appear. **ScrollTrigger** tracks the scroll position. With reduced motion enabled, the composition appears immediately and the background stays still.
+
+## Details I refined in the browser
+
+| What I found | What I changed |
+| --- | --- |
+| Adjacent borders made some grid lines thicker. Images sometimes covered the frame. | One element draws each shared edge, with 1 px reserved for the outline. |
+| The header, content and footer needed to line up on wide screens. | I capped the content area at 1200 px and shared margins across sections. |
+| An English link might reach someone who prefers to browse in Portuguese. | The link sets the language for that visit. Only a manual selection changes the saved preference. |
+
+I paired **Space Grotesk** for headings with **Plus Jakarta Sans** for longer passages. The smile on the contact button, the stars and the arrows echo the pixels in the opening scene.
+
+![The typefaces and the turquoise, yellow, light gray and charcoal palette.](images/en-identity.png)
+
+[**View four Figma exports**](figma/README.en.md) · [**Explore the React and TypeScript implementation, tests and deployment**](processo/README.en.md)
 
 ---
 
